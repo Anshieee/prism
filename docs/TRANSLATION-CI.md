@@ -8,6 +8,10 @@ node scripts/check-translations.mjs examples/en.json examples/de.json
 
 **The example deliberately exits 1.** Six source strings produce three findings. The empty checkout label blocks the build. The changed name placeholder and identical save phrase need review. In a copy of the German file, set checkout to "Weiter zur Kasse", guest to "Hallo {{name}}" and save to "Änderungen speichern". Rerun with your copy as the second argument and expect zero findings.
 
+## i18next variables
+
+Prism flags a change from `{{- name}}` to `{{name}}` because the first form disables escaping. Spaces around the name are optional. For example, `{{-name}}` matches `{{- name}}`. Named variables can move within the translation, but their names and counts must match.
+
 ## Python numeric fields
 
 Prism compares simple named fields such as `{amount:,.2f}` and `{count:04d}`. It checks the name, format and number of occurrences. Named fields can move within the translation. Doubled braces in `{{amount:,.2f}}` represent literal text.

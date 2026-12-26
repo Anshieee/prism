@@ -103,6 +103,21 @@ test('Apple %@ placeholders count as printf arguments', () => {
     assert.deepEqual(Array.from(items, (i) => i.reason), reasons, source + ' / ' + translation)
   }
 })
+test('i18next unescaped variables preserve names, escaping and multiplicity', () => {
+  const samples = [
+    ['Hello {{- name}}', 'Bonjour', true],
+    ['Hello {{- name}}', 'Bonjour {{- user}}', true],
+    ['Hello {{- name}}', 'Bonjour {{name}}', true],
+    ['Hello {{- name}}', 'Bonjour {{-name}}', false],
+    ['{{- name}} + {{- name}}', '{{-name}}', true],
+    ['{{- பெயர்}} and {{name}}', '{{name}} மற்றும் {{-பெயர்}}', false],
+    ['Hello {{- பெயர்}}', 'வணக்கம்', true],
+  ]
+  for (const [source, translation, expected] of samples) {
+    const result = compare({ msg: source }, { msg: translation })
+    assert.equal(result.items.some((i) => i.reason === 'Review placeholder differences'), expected, source)
+  }
+})
 test('Python named numeric fields preserve names, format and multiplicity', () => {
   const samples = [
     ['Total {amount:,.2f}', 'Montant total', true],

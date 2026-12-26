@@ -34,7 +34,7 @@ function compareDictionaries(source, translation) {
   // Python numeric fields allow a sign, width, grouping and precision.
   // Consume doubled opening braces first so {{{amount:.2f}}} still counts once.
   const token =
-    /%%|(?<!\{)\{\}(?!\})|\{\{\s*[\p{L}\p{N}_][\p{L}\p{N}\p{M}_.-]*\s*\}\}|\{\{(?=\{)|\{\{?[a-zA-Z_]\w*:[+-]?\d*[,_]?(?:\.\d+)?[dfeEgG%]\}|[$%]?\{\s*[\p{L}\p{N}_][\p{L}\p{N}\p{M}_.-]*\s*\}|%\[[1-9]\d*\][sdf]|%(?:\([\w.-]+\)|<[\w.-]+>|\d+\$)?[-+0]?\d*(?:\.\d+)?[sdfiu]|%(?:[1-9]\d*\$)?@|(?<![\p{L}\p{N}\p{M}_:/]):[a-zA-Z_]\w*/gu
+    /%%|(?<!\{)\{\}(?!\})|\{\{\s*(?:-\s*)?[\p{L}\p{N}_][\p{L}\p{N}\p{M}_.-]*\s*\}\}|\{\{(?=\{)|\{\{?[a-zA-Z_]\w*:[+-]?\d*[,_]?(?:\.\d+)?[dfeEgG%]\}|[$%]?\{\s*[\p{L}\p{N}_][\p{L}\p{N}\p{M}_.-]*\s*\}|%\[[1-9]\d*\][sdf]|%(?:\([\w.-]+\)|<[\w.-]+>|\d+\$)?[-+0]?\d*(?:\.\d+)?[sdfiu]|%(?:[1-9]\d*\$)?@|(?<![\p{L}\p{N}\p{M}_:/]):[a-zA-Z_]\w*/gu
   // A flat ICU plural uses one argument, regardless of the number of branches.
   // Leave nested messages, quoting, offsets and mixed interpolation for review.
   function simplePlurals(text) {
@@ -207,7 +207,7 @@ if (typeof document !== 'undefined') {
   summary.textContent = 'Supported translation formats'
   const description = document.createElement('p')
   description.textContent =
-    'Use UTF-8 JSON objects with nested keys or arrays. Duplicate keys in the same object are rejected. Quotes mark a single key, even if it contains ›. Prism compares paths, types, common raw keys and placeholders such as {}, {name}, {{name}}, ${name}, %{name}, :name, %(name)s, %s and %@. Plural keys such as one, other and items_few are compared structurally. A simple ICU plural with plain text branches counts as one named argument. Review plural wording and complex ICU messages manually. File limits are 10,000 entries, 25 levels and 512 characters per key.'
+    'Use UTF-8 JSON objects with nested keys or arrays. Duplicate keys in the same object are rejected. Quotes mark a single key, even if it contains ›. Prism compares paths, types, common raw keys and placeholders such as {}, {name}, {{name}}, {{- name}}, ${name}, %{name}, :name, %(name)s, %s and %@. Plural keys such as one, other and items_few are compared structurally. A simple ICU plural with plain text branches counts as one named argument. Review plural wording and complex ICU messages manually. File limits are 10,000 entries, 25 levels and 512 characters per key.'
   formats.append(summary, description)
   dialog.querySelector('p').after(formats)
   let sequence = 0
