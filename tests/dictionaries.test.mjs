@@ -84,6 +84,25 @@ test('interpolation uses style, multiplicity and variable names without requirin
       a,
     )
 })
+test('Apple %@ placeholders count as printf arguments', () => {
+  const samples = [
+    ['Welcome, %@', 'Bienvenue', true],
+    ['Welcome, %@', 'Bienvenue, %@', false],
+    ['%@ invited %@', '%@ a invité quelqu’un', true],
+    ['%@ invited %@', '%@ a invité %@', false],
+    ['%@ invited %@', '%2$@ a été invité par %1$@', false],
+    ['%1$@ invited %2$@', '%1$@ a invité quelqu’un', true],
+    ['%@ has %d', '%d pour %@', true],
+    ['Hi %@', 'Salut %s', true],
+    ['Type %%@', 'Tapez', false],
+    ['%%%@', '%%', true],
+  ]
+  for (const [source, translation, expected] of samples) {
+    const { items } = compare({ msg: source }, { msg: translation })
+    const reasons = expected ? ['Review placeholder differences'] : []
+    assert.deepEqual(Array.from(items, (i) => i.reason), reasons, source + ' / ' + translation)
+  }
+})
 test('Python named numeric fields preserve names, format and multiplicity', () => {
   const samples = [
     ['Total {amount:,.2f}', 'Montant total', true],
