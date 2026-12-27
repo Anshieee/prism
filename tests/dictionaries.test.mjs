@@ -177,6 +177,27 @@ test('Python named numeric fields preserve names, format and multiplicity', () =
     assert.equal(result.items.some((i) => i.reason === 'Review placeholder differences'), expected, source)
   }
 })
+test('simple ICU short dates retain their argument name and multiplicity', () => {
+  const samples = [
+    ['Delivery {date, date, short}', 'Livraison', true],
+    ['Delivery {date, date, short}', 'Livraison {other, date, short}', true],
+    ['Delivery {date, date, short}', '{date,date,short} livraison', false],
+    ['Delivery {date, date, short}', '{ date , date , short } livraison', false],
+    ['{start, date, short} to {end, date, short}', '{end,date,short} – {start,date,short}', false],
+    ['{date,date,short} / {date,date,short}', '{date,date,short}', true],
+    ['{date,date,short}', '{date}', true],
+    ['{date,date,short}', '{date,date,long}', true],
+    ['{date,date,long}', 'Livraison', false],
+    ['{{date, date, short}}', 'Literal', false],
+    ["'{date, date, short}'", 'Literal', false],
+    ['{date,date,short} {count, plural, other {# items}}', '{count} {date, date, short}', false],
+  ]
+  for (const [source, translation, expected] of samples) {
+    const { items } = compare({ msg: source }, { msg: translation })
+    const reasons = expected ? ['Review placeholder differences'] : []
+    assert.deepEqual(Array.from(items, (i) => i.reason), reasons, source + ' / ' + translation)
+  }
+})
 const cart = '{count, plural, one {# item} other {# items}} for {name}'
 for (const [translation, reviews] of [
   ['{name} için {count} ürün', 0],
