@@ -452,8 +452,8 @@
           // A colon variable needs a non-word boundary before it in any script, so a
           // shortcut after a label (Shortcut:Ctrl+T, 快捷鍵:Ctrl+T) is not a placeholder.
           // Keep syntax and multiplicity. Named variables can move between languages.
-          // Unnumbered printf conversions map to 1-based Go argument indexes so
-          // translations can reorder with %[n]; mixed forms advance after [n].
+          // Compare ordinary printf and Apple conversions by 1-based argument position.
+          // Go's %[n] also sets the next implicit index to n + 1.
           // Only simple Go %[n]s, %[n]d and %[n]f are supported. In particular,
           // never equate a width after the index (%[1]05d) with ordinary %05d.
           // Python numeric fields allow a sign, width, grouping and precision.
@@ -503,15 +503,12 @@
             for (const [raw] of normalized.matchAll(token)) {
               if (raw === '%%' || (raw.startsWith('{{') && !raw.endsWith('}}'))) continue
               const indexed = /^%\[(\d+)\]/.exec(raw)
-              // Apple writes %@, and %2$@ when a translation needs another order.
-              const apple = /^%(?:(\d+)\$)?@$/.exec(raw)
+              const printf = /^%(?:([1-9]\d*)\$)?(@|[-+0]?\d*(?:\.\d+)?[sdfiu])$/.exec(raw)
               if (indexed) {
                 tokens.push(raw)
                 nextIndex = Number(indexed[1]) + 1
-              } else if (apple) {
-                tokens.push('%[' + (apple[1] || nextIndex++) + ']@')
-              } else if (/^%[-+0]?\d*(?:\.\d+)?[sdfiu]$/.test(raw)) {
-                tokens.push('%[' + nextIndex++ + ']' + raw.slice(1))
+              } else if (printf) {
+                tokens.push('%[' + (printf[1] || nextIndex++) + ']' + printf[2])
               } else {
                 tokens.push(raw.replace(/\s/g, ''))
               }

@@ -84,6 +84,32 @@ test('interpolation uses style, multiplicity and variable names without requirin
       a,
     )
 })
+test('printf positions preserve argument types, formats and multiplicity across reordering', () => {
+  const samples = [
+    ['%s has %d', '%2$d für %1$s', false],
+    ['%s has %d', '%2$s für %1$d', true],
+    ['%s has %d', '%2$d', true],
+    ['%s has %d', '%2$d für %2$s', true],
+    ['%s has %d', '%2$d für %1$s %1$s', true],
+    ['%05d %.2f', '%2$.2f %1$05d', false],
+    ['%05d %.2f', '%2$.1f %1$05d', true],
+    ['%i %u', '%2$u %1$i', false],
+    ['%% %s %d', '%2$d %% %1$s', false],
+    ['%%2$d %s', '%1$s', false],
+    ['%s', '%0$s', true],
+    ['%s', '%1$@', true],
+    ['%s %d', '%[2]d %[1]s', false],
+    ['%s %d', '%[2]s %[1]d', true],
+    ['%(item)s', '%1$s', true],
+  ]
+  for (const [a, b, expected] of samples) {
+    for (const [source, translation] of [[a, b], [b, a]]) {
+      const { items } = compare({ msg: source }, { msg: translation })
+      const reasons = expected ? ['Review placeholder differences'] : []
+      assert.deepEqual(Array.from(items, (i) => i.reason), reasons, source + ' / ' + translation)
+    }
+  }
+})
 test('Apple %@ placeholders count as printf arguments', () => {
   const samples = [
     ['Welcome, %@', 'Bienvenue', true],
