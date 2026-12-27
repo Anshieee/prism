@@ -118,6 +118,22 @@ test('i18next unescaped variables preserve names, escaping and multiplicity', ()
     assert.equal(result.items.some((i) => i.reason === 'Review placeholder differences'), expected, source)
   }
 })
+test('i18next number-formatted variables preserve names, formatter and multiplicity', () => {
+  const samples = [
+    ['Total {{amount, number}}', 'Total dû', true],
+    ['Total {{amount, number}}', 'Total dû {{value, number}}', true],
+    ['Total {{amount, number}}', 'Total dû {{ amount,number }}', false],
+    ['Total {{amount, number}}', 'Total dû {{amount}}', true],
+    ['{{amount, number}} + {{amount, number}}', '{{amount,number}}', true],
+    ['Total {{- amount, number}}', 'Total dû {{-amount,number}}', false],
+    ['Total {{- amount, number}}', 'Total dû {{amount,number}}', true],
+    ['Total {{விலை, number}}', 'மொத்தம்', true],
+  ]
+  for (const [source, translation, expected] of samples) {
+    const { items } = compare({ msg: source }, { msg: translation })
+    assert.deepEqual(Array.from(items, (i) => i.reason), expected ? ['Review placeholder differences'] : [], source)
+  }
+})
 test('Python named numeric fields preserve names, format and multiplicity', () => {
   const samples = [
     ['Total {amount:,.2f}', 'Montant total', true],
