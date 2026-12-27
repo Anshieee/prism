@@ -11,7 +11,7 @@
 | Screen readers | [Follow the sample results](https://github.com/ThamaraiselvanS2005/prism/issues/23) | A repeatable manual check and what you heard. Use the online demo. |
 | CSS and Playwright | [Check a three-line Tamil label](https://github.com/ThamaraiselvanS2005/prism/issues/41) | Compare the same label at 100%, 150% and 200% text size. |
 | Node.js tests | [Test report-only mode](https://github.com/ThamaraiselvanS2005/prism/issues/55) | Verify that a missing Tamil variable stays visible in the report even when the command exits successfully. |
-| JavaScript and i18next | [Detect a missing formatted amount](https://github.com/ThamaraiselvanS2005/prism/issues/53) | Reproduce the missed warning and add a control where only the spacing changes. |
+| JavaScript and .NET formatting | [Detect a missing amount](https://github.com/ThamaraiselvanS2005/prism/issues/57) | Check that `{0:N2}` survives translation while doubled literal braces stay untouched. |
 | printf formatting | [Check reordered arguments](https://github.com/ThamaraiselvanS2005/prism/issues/54) | Show when a translator can safely move a number before a name. |
 
 For a test contribution, see [the keyboard disclosure example](https://github.com/ThamaraiselvanS2005/prism/pull/16). It checks the same control before and after interaction and keeps a second case unchanged to catch false positives.
