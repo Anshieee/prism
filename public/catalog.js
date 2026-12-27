@@ -34,7 +34,7 @@ function compareDictionaries(source, translation) {
   // Python numeric fields allow a sign, width, grouping and precision.
   // Consume doubled opening braces first so {{{amount:.2f}}} still counts once.
   const token =
-    /%%|(?<!\{)\{\}(?!\})|\{\{\s*(?:-\s*)?[\p{L}\p{N}_][\p{L}\p{N}\p{M}_.-]*\s*\}\}|\{\{(?=\{)|\{\{?[a-zA-Z_]\w*:[+-]?\d*[,_]?(?:\.\d+)?[dfeEgG%]\}|[$%]?\{\s*[\p{L}\p{N}_][\p{L}\p{N}\p{M}_.-]*\s*\}|%\[[1-9]\d*\][sdf]|%(?:\([\w.-]+\)|<[\w.-]+>|\d+\$)?[-+0]?\d*(?:\.\d+)?[sdfiu]|%(?:[1-9]\d*\$)?@|(?<![\p{L}\p{N}\p{M}_:/]):[a-zA-Z_]\w*/gu
+    /%%|(?<!\{)\{\}(?!\})|\{\{\s*(?:-\s*)?[\p{L}\p{N}_][\p{L}\p{N}\p{M}_.-]*(?:\s*,\s*number)?\s*\}\}|\{\{(?=\{)|\{\{?[a-zA-Z_]\w*:[+-]?\d*[,_]?(?:\.\d+)?[dfeEgG%]\}|[$%]?\{\s*[\p{L}\p{N}_][\p{L}\p{N}\p{M}_.-]*\s*\}|%\[[1-9]\d*\][sdf]|%(?:\([\w.-]+\)|<[\w.-]+>|\d+\$)?[-+0]?\d*(?:\.\d+)?[sdfiu]|%(?:[1-9]\d*\$)?@|(?<![\p{L}\p{N}\p{M}_:/]):[a-zA-Z_]\w*/gu
   // A flat ICU plural uses one argument, regardless of the number of branches.
   // Leave nested messages, quoting, offsets and mixed interpolation for review.
   function simplePlurals(text) {
